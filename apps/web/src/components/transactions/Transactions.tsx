@@ -35,6 +35,7 @@ export const Transactions = () => {
         filters: [
           { column: "date", type: "date" },
           { column: "type", type: "select" },
+          { column: "category", type: "select" },
         ],
         columnVisibility: {
           type: false,

@@ -40,7 +40,9 @@ export const transactionColumns: ColumnDef<TransactionWithRelations>[] = [
   },
   { accessorKey: "type" },
   {
-    accessorKey: "category.name",
+    id: "category",
+    accessorFn: ({ category }) => category?.name ?? "Uncategorized",
+    filterFn: "equalsString",
     header: "Category",
     size: 120,
     cell: ({ row }) => {
