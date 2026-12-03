@@ -13,6 +13,7 @@ Coin Guard is a monthly-close tool, not a live app. At the start of each month t
 - **Real-time features.** Budget alerts, forecasting and recurring-transaction prediction do not fit a monthly workflow.
 - **Export temp-file cleanup (PR #176).** Deleting stale `backup_*.sql` / `token_*.json` files from `/tmp` on the next export. Not wanted, and the database export has already been hardened in #161, #163 and #167. Do not propose further hardening or housekeeping of the database export flow.
 - **Route-level loading spinner (PR #178).** A `loading.tsx` in `(dashboard)` showing a centered spinner during navigation. Not wanted: on normal connections it flickers, and it appears alongside the spinners the breadcrumb and pages already show. Do not propose global or route-level loading indicators.
+- **Uncategorized-transactions notification (PR #187).** A bell notification ("N uncategorized transactions in <last month>"). Not wanted: many transactions are legitimately left uncategorized every month (random one-off items), so the notification would stay all month, every month, and dismissals don't persist. Do not propose reminders, counters or badges based on a transaction having no category. Distinguishing "not reviewed" from "deliberately uncategorized" would need a schema change and is done by hand if ever wanted.
 
 ## Off limits for the automation
 
