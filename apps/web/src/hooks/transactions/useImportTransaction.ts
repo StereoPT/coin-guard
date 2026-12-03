@@ -36,6 +36,7 @@ export const useImportTransaction = () => {
       });
 
       queryClient.invalidateQueries({ queryKey: KEYS.transactions });
+      queryClient.invalidateQueries({ queryKey: KEYS.notifications });
     },
     onError: ({ message }) => {
       toast.error("Failed to import transactions", {
