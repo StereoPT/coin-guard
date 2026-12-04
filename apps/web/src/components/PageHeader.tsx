@@ -24,7 +24,12 @@ export const PageHeader = ({
     <div className="flex items-center justify-between">
       <div className="flex gap-4 items-center">
         {goBack && (
-          <Button onClick={() => router.back()} size="icon" variant="outline">
+          <Button
+            aria-label="Go back"
+            onClick={() => router.back()}
+            size="icon"
+            variant="outline"
+          >
             <ChevronLeft />
           </Button>
         )}
