@@ -35,7 +35,9 @@ export const AddTransaction = () => {
           </Button>
           <ButtonGroupSeparator />
           <DropdownMenu>
-            <DropdownMenuTrigger render={<Button size="icon" />}>
+            <DropdownMenuTrigger
+              render={<Button aria-label="More actions" size="icon" />}
+            >
               <ChevronDown />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
