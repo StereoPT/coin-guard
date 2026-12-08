@@ -37,6 +37,7 @@ export const EditProcessedTransactionCategory = ({
 
   return (
     <SearchableSelect
+      ariaLabel={`Category for ${transaction.description}`}
       emptyPlaceholder="No category found."
       onChange={handleEditProcessedTransactionCategory}
       options={categoryOptions}

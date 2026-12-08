@@ -30,6 +30,8 @@ type SearchableSelectProps = {
   searchPlaceholder: string;
   emptyPlaceholder: string;
   disabled?: boolean;
+  /** Accessible name for the trigger; the current value is appended. */
+  ariaLabel?: string;
   align?: "start" | "center" | "end";
 };
 
@@ -41,6 +43,7 @@ export function SearchableSelect({
   searchPlaceholder,
   emptyPlaceholder,
   disabled = false,
+  ariaLabel,
   align = "center",
 }: SearchableSelectProps) {
   const [open, setOpen] = useState(false);
@@ -60,6 +63,11 @@ export function SearchableSelect({
     <Popover modal onOpenChange={setOpen} open={open}>
       <PopoverTrigger render={
         <Button
+          aria-label={
+            ariaLabel
+              ? `${ariaLabel}: ${selectedOption?.label ?? placeholder}`
+              : undefined
+          }
           className={cn(
             "w-full justify-between truncate",
             !value && "text-muted-foreground",

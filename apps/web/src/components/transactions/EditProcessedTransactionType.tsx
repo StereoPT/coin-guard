@@ -40,13 +40,20 @@ export const EditProcessedTransactionType = ({
     [setTransactions, transaction],
   );
 
+  const typeLabel =
+    transactionTypeItems.find((item) => item.value === transaction.type)
+      ?.label ?? transaction.type;
+
   return (
     <Select
       items={transactionTypeItems}
       onValueChange={handleEditProcessedTransactionType}
       value={transaction.type}
     >
-      <SelectTrigger className="w-full">
+      <SelectTrigger
+        aria-label={`Type for ${transaction.description}: ${typeLabel}`}
+        className="w-full"
+      >
         <SelectValue placeholder="Transaction Type" />
       </SelectTrigger>
       <SelectContent alignItemWithTrigger={false}>
