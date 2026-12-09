@@ -5,6 +5,7 @@ import { ConfirmImportDialog } from "@/components/transactions/dialogs/ConfirmIm
 import { editableTransactionColumns } from "@/constants/columns/editableTransactionColumns";
 import { ROUTES } from "@/constants/routes";
 import { useGetBankAccounts } from "@/hooks/bankAccounts/useGetBankAccounts";
+import { useWarnBeforeUnload } from "@/hooks/useWarnBeforeUnload";
 import { useParseTransaction } from "@/hooks/transactions/useParseTransaction";
 import {
   getBankFileAccept,
@@ -44,6 +45,8 @@ export const ImportTransactions = () => {
       setAccountId(defaultBankAccount.id);
     }
   }, [accountId, bankAccounts]);
+
+  useWarnBeforeUnload(() => transactions.length > 0);
 
   const { mutateAsync: mutateParse, isPending } = useParseTransaction();
 
