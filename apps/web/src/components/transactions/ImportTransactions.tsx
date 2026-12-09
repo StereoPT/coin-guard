@@ -47,7 +47,7 @@ export const ImportTransactions = () => {
   }, [accountId, bankAccounts]);
 
   // Parsed rows only live in memory until confirmed.
-  useWarnBeforeUnload(transactions.length > 0);
+  useWarnBeforeUnload(() => transactions.length > 0);
 
   const { mutateAsync: mutateParse, isPending } = useParseTransaction();
 
