@@ -5,6 +5,7 @@ import { ConfirmImportDialog } from "@/components/transactions/dialogs/ConfirmIm
 import { editableTransactionColumns } from "@/constants/columns/editableTransactionColumns";
 import { ROUTES } from "@/constants/routes";
 import { useGetBankAccounts } from "@/hooks/bankAccounts/useGetBankAccounts";
+import { useWarnBeforeUnload } from "@/hooks/useWarnBeforeUnload";
 import { useParseTransaction } from "@/hooks/transactions/useParseTransaction";
 import {
   getBankFileAccept,
@@ -45,21 +46,8 @@ export const ImportTransactions = () => {
     }
   }, [accountId, bankAccounts]);
 
-  const hasPendingTransactions = transactions.length > 0;
-
-  // Parsed rows only live in memory until confirmed, so ask the browser to
-  // confirm before a refresh or tab close throws the review work away.
-  useEffect(() => {
-    if (!hasPendingTransactions) return;
-
-    const handleBeforeUnload = (event: BeforeUnloadEvent) => {
-      event.preventDefault();
-    };
-
-    window.addEventListener("beforeunload", handleBeforeUnload);
-
-    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
-  }, [hasPendingTransactions]);
+  // Parsed rows only live in memory until confirmed.
+  useWarnBeforeUnload(transactions.length > 0);
 
   const { mutateAsync: mutateParse, isPending } = useParseTransaction();
 
