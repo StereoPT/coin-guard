@@ -2,6 +2,7 @@
 
 import { BankAccountAvatar } from "@/components/bankAccounts/BankAccountAvatar";
 import { ROUTES } from "@/constants/routes";
+import { formatCurrency } from "@/lib/formatter";
 import { useImportTransaction } from "@/hooks/transactions/useImportTransaction";
 import type { BankAccount } from "@coin-guard/db";
 import type { ProcessedTransaction } from "@coin-guard/parser";
@@ -47,6 +48,16 @@ export const ConfirmImportDialog = ({
   const uncategorizedCount = transactions.filter(
     (transaction) => !transaction.categoryId,
   ).length;
+
+  const totals = useMemo(() => {
+    const sums = { CREDIT: 0, DEBIT: 0 };
+
+    for (const { type, amount } of transactions) {
+      if (type === "CREDIT" || type === "DEBIT") sums[type] += amount;
+    }
+
+    return sums;
+  }, [transactions]);
 
   const months = useMemo(() => {
     const monthStarts = new Set(
@@ -123,6 +134,22 @@ export const ConfirmImportDialog = ({
                   </Badge>
                 ))}
               </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div className="rounded-lg border p-3">
+              <p className="text-xs text-muted-foreground">Total credits</p>
+              <p className="mt-1 font-semibold tabular-nums">
+                {formatCurrency(totals.CREDIT)}
+              </p>
+            </div>
+
+            <div className="rounded-lg border p-3">
+              <p className="text-xs text-muted-foreground">Total debits</p>
+              <p className="mt-1 font-semibold tabular-nums">
+                {formatCurrency(totals.DEBIT)}
+              </p>
             </div>
           </div>
 
