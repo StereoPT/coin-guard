@@ -15,6 +15,7 @@ Coin Guard is a monthly-close tool, not a live app. At the start of each month t
 - **Route-level loading spinner (PR #178).** A `loading.tsx` in `(dashboard)` showing a centered spinner during navigation. Not wanted: on normal connections it flickers, and it appears alongside the spinners the breadcrumb and pages already show. Do not propose global or route-level loading indicators.
 - **Uncategorized-transactions notification (PR #187).** A bell notification ("N uncategorized transactions in <last month>"). Not wanted: many transactions are legitimately left uncategorized every month (random one-off items), so the notification would stay all month, every month, and dismissals don't persist. Do not propose reminders, counters or badges based on a transaction having no category. Distinguishing "not reviewed" from "deliberately uncategorized" would need a schema change and is done by hand if ever wanted.
 - **Accessible names for import-review selects (PR #190).** Row-specific `aria-label`s on the Type and Category selects in the import review table. Not wanted for this app. Do not propose further accessibility-labelling passes.
+- **Credit/debit totals in the import confirm dialog (PR #194).** Total credits and total debits shown when confirming an import. Not wanted: the confirm step should stay light, with no analytics. Do not propose summaries, totals or statistics in the import flow.
 
 ## Off limits for the automation
 
