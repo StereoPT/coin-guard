@@ -3,6 +3,7 @@
 import { BankAccountAvatar } from "@/components/bankAccounts/BankAccountAvatar";
 import { ROUTES } from "@/constants/routes";
 import { useImportTransaction } from "@/hooks/transactions/useImportTransaction";
+import { processedTransactionsAtom } from "@/store/transactionsStore";
 import type { BankAccount } from "@coin-guard/db";
 import type { ProcessedTransaction } from "@coin-guard/parser";
 import {
@@ -21,6 +22,7 @@ import {
 } from "@coin-guard/ui";
 import { TriangleAlert } from "@coin-guard/ui/icons";
 import { format, startOfMonth } from "date-fns";
+import { useSetAtom } from "jotai";
 import { useRouter } from "next/navigation";
 import { useMemo, type Dispatch, type SetStateAction } from "react";
 
@@ -40,6 +42,7 @@ export const ConfirmImportDialog = ({
   account,
 }: ConfirmImportDialogProps) => {
   const router = useRouter();
+  const setProcessedTransactions = useSetAtom(processedTransactionsAtom);
   const { mutateAsync, isPending } = useImportTransaction();
 
   const transactionCount = transactions.length;
@@ -63,6 +66,9 @@ export const ConfirmImportDialog = ({
 
     try {
       await mutateAsync({ accountId, transactions });
+      // Clear the reviewed rows so they can't be imported a second time
+      // when the user returns to the import page.
+      setProcessedTransactions([]);
       setOpen(false);
       router.push(ROUTES.transactions);
     } catch {
