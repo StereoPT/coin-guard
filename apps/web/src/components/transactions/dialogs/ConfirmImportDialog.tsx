@@ -66,8 +66,6 @@ export const ConfirmImportDialog = ({
 
     try {
       await mutateAsync({ accountId, transactions });
-      // Clear the reviewed rows so they can't be imported a second time
-      // when the user returns to the import page.
       setProcessedTransactions([]);
       setOpen(false);
       router.push(ROUTES.transactions);
