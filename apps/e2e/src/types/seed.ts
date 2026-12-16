@@ -2,6 +2,7 @@ import type { Bank, TransactionType } from "@coin-guard/db";
 
 export type SeedBankAccount = {
   name?: string;
+  iban?: string;
   bank?: Bank;
   type?: "CHECKING" | "SAVINGS";
   isDefault?: boolean;
