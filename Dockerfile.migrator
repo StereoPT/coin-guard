@@ -1,0 +1,46 @@
+# ============================================
+# Stage 0: Base image
+# ============================================
+
+# IMPORTANT: Node.js Version Maintenance
+# Keep this in sync with the Dockerfile and the node-version used in .github/workflows/ci.yml.
+ARG NODE_VERSION=22-alpine
+
+FROM node:${NODE_VERSION} AS base
+RUN corepack enable
+
+# ============================================
+# Stage 1: Prune the monorepo down to @coin-guard/db
+# ============================================
+
+FROM base AS pruner
+WORKDIR /app
+COPY . .
+RUN npx turbo prune @coin-guard/db --docker
+
+# ============================================
+# Stage 2: Install dependencies
+# ============================================
+
+FROM base AS installer
+WORKDIR /app
+COPY --from=pruner /app/out/json/ .
+COPY --from=pruner /app/out/pnpm-lock.yaml ./pnpm-lock.yaml
+RUN pnpm install --frozen-lockfile
+COPY --from=pruner /app/out/full/ .
+
+# ============================================
+# Stage 3: Run migrations
+# ============================================
+
+FROM node:${NODE_VERSION} AS runner
+WORKDIR /app/packages/db
+ENV NODE_ENV=production
+
+COPY --from=installer --chown=node:node /app /app
+
+USER node
+
+# Call the Prisma binary directly: no pnpm/corepack download needed at runtime.
+# DATABASE_URL must be provided at runtime (read by prisma.config.ts).
+CMD ["node_modules/.bin/prisma", "migrate", "deploy", "--config", "prisma.config.ts"]
