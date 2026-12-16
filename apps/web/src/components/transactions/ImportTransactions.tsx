@@ -54,7 +54,7 @@ export const ImportTransactions = () => {
     if (!bankAccounts) return [];
 
     return bankAccounts.map((bankAccount) => {
-      const label = bankAccount.alias;
+      const label = bankAccount.bank;
 
       return {
         value: bankAccount.id,
@@ -75,7 +75,7 @@ export const ImportTransactions = () => {
     (bankAccount) => bankAccount.id === accountId,
   );
 
-  const accept = selectedAccount && getBankFileAccept(selectedAccount.alias);
+  const accept = selectedAccount && getBankFileAccept(selectedAccount.bank);
   const dropzoneAccept = accept ? toDropzoneAccept(accept) : undefined;
 
   const handleAccountChange = (newAccountId?: string) => {
@@ -96,7 +96,7 @@ export const ImportTransactions = () => {
     try {
       const fileTransactions = await mutateParse({
         file,
-        alias: selectedAccount.alias,
+        bank: selectedAccount.bank,
       });
       setTransactions(fileTransactions);
     } catch {

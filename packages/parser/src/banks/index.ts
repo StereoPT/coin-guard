@@ -1,23 +1,12 @@
-import { type BankAlias, isBankAlias, normalizeAlias } from "./accept";
+import type { Bank } from "@coin-guard/db";
 import { caParser } from "./ca";
 import { cgdParser } from "./cgd";
 import type { BankParser } from "./types";
 
-const bankParsers: Record<BankAlias, BankParser> = {
-  cgd: cgdParser,
-  ca: caParser,
-};
+// Keyed by the Prisma enum: adding a Bank without a parser is a type error
+const bankParsers = {
+  CGD: cgdParser,
+  CA: caParser,
+} as const satisfies Record<Bank, BankParser>;
 
-export const SUPPORTED_BANK_ALIASES = Object.keys(bankParsers);
-
-export const getBankParser = (alias: string): BankParser => {
-  const key = normalizeAlias(alias);
-
-  if (!isBankAlias(key)) {
-    throw new Error(
-      `Unsupported bank alias "${alias}". Supported: ${SUPPORTED_BANK_ALIASES.join(", ").toUpperCase()}`,
-    );
-  }
-
-  return bankParsers[key];
-};
+export const getBankParser = (bank: Bank): BankParser => bankParsers[bank];
