@@ -1,6 +1,6 @@
 {
   "name": "coin-guard",
-  "version": "1.5.16",
+  "version": "1.5.17",
   "type": "module",
   "private": true,
   "scripts": {
