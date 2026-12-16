@@ -19,7 +19,8 @@ export async function createBankAccount(account: SeedBankAccount = {}) {
       name: account.name ?? "Main Account",
       bank: account.bank ?? "CGD",
       type: account.type ?? "CHECKING",
-      iban: `PT50${randomUUID().replace(/-/g, "").slice(0, 21)}`,
+      iban:
+        account.iban ?? `PT50${randomUUID().replace(/-/g, "").slice(0, 21)}`,
       isDefault: account.isDefault ?? true,
     },
   });
@@ -27,10 +28,15 @@ export async function createBankAccount(account: SeedBankAccount = {}) {
   return id;
 }
 
-export async function createCategory(name: string) {
+export async function createCategory(
+  name: string,
+  budgetAmount: number | null = null,
+) {
   const prisma = await getPrisma();
 
-  const { id } = await prisma.category.create({ data: { name } });
+  const { id } = await prisma.category.create({
+    data: { name, budgetAmount },
+  });
 
   return id;
 }
@@ -68,4 +74,39 @@ export async function getTransaction(description: string) {
     where: { description },
     include: { category: true },
   });
+}
+
+export async function countCategories(name?: string) {
+  const prisma = await getPrisma();
+
+  return prisma.category.count({ where: name ? { name } : undefined });
+}
+
+export async function getCategory(name: string) {
+  const prisma = await getPrisma();
+
+  return prisma.category.findFirst({ where: { name } });
+}
+
+export async function getTransactionCategoryId(description: string) {
+  const prisma = await getPrisma();
+
+  const transaction = await prisma.transaction.findFirst({
+    where: { description },
+    select: { categoryId: true },
+  });
+
+  return transaction?.categoryId ?? null;
+}
+
+export async function countBankAccounts(name?: string) {
+  const prisma = await getPrisma();
+
+  return prisma.bankAccount.count({ where: name ? { name } : undefined });
+}
+
+export async function getBankAccount(name: string) {
+  const prisma = await getPrisma();
+
+  return prisma.bankAccount.findFirst({ where: { name } });
 }
