@@ -92,6 +92,7 @@ export const ImportTransactions = () => {
     if (!file || !selectedAccount) return;
 
     setFiles(files);
+    setTransactions([]);
 
     try {
       const fileTransactions = await mutateParse({
