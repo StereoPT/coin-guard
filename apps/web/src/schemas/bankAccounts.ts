@@ -1,9 +1,9 @@
-import { BankAccountType } from "@coin-guard/db";
+import { Bank, BankAccountType } from "@coin-guard/db";
 import { z } from "zod";
 
 export const defaultBankAccountValues = {
   name: "",
-  alias: "",
+  bank: undefined,
   type: undefined,
   iban: "",
   isDefault: false,
@@ -11,7 +11,7 @@ export const defaultBankAccountValues = {
 
 export const addBankAccountSchema = z.object({
   name: z.string().trim().nonempty(),
-  alias: z.string().trim().nonempty(),
+  bank: z.enum(Bank),
   type: z.enum(BankAccountType),
   iban: z
     .string()
