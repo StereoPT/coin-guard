@@ -1,10 +1,11 @@
 import { ParseTransaction } from "@/actions/transactions/ParseTransaction";
+import type { Bank } from "@coin-guard/db";
 import { toast } from "@coin-guard/ui";
 import { useMutation } from "@tanstack/react-query";
 
 type parseTransactionType = {
   file: File;
-  alias: string;
+  bank: Bank;
 };
 
 export const useParseTransaction = () => {
@@ -15,7 +16,7 @@ export const useParseTransaction = () => {
       const formData = new FormData();
 
       formData.append("file", parseData.file);
-      formData.append("alias", parseData.alias);
+      formData.append("bank", parseData.bank);
 
       return ParseTransaction(formData);
     },

@@ -1,8 +1,9 @@
-import { type BankFileAccept, getBankFileAccept } from "./banks/accept";
+import type { Bank } from "@coin-guard/db";
+import { getBankFileAccept } from "./banks/accept";
 import { getBankParser } from "./banks";
 import { FIVE_MEGABYTES } from "./constants";
 
-export const ParseTransactionFile = async (file: File, alias: string) => {
+export const ParseTransactionFile = async (file: File, bank: Bank) => {
   try {
     if (!file) {
       throw new Error("No file uploaded!");
@@ -12,14 +13,8 @@ export const ParseTransactionFile = async (file: File, alias: string) => {
       throw new Error("File size must be less than 5MB");
     }
 
-    if (!alias) {
-      throw new Error("Bank alias is required");
-    }
-
-    // Throws if the alias has no parser
-    const parseBank = getBankParser(alias);
-
-    const accept = getBankFileAccept(alias) as BankFileAccept;
+    const parseBank = getBankParser(bank);
+    const accept = getBankFileAccept(bank);
     const fileName = file.name.toLowerCase();
 
     if (
@@ -27,7 +22,7 @@ export const ParseTransactionFile = async (file: File, alias: string) => {
       !accept.extensions.some((extension) => fileName.endsWith(extension))
     ) {
       throw new Error(
-        `Only ${accept.extensions.join(", ")} files are allowed for ${alias.trim()}`,
+        `Only ${accept.extensions.join(", ")} files are allowed for ${bank}`,
       );
     }
 

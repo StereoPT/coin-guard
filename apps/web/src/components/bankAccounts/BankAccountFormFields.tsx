@@ -1,9 +1,12 @@
 "use client";
 
+import { BankAccountAvatar } from "@/components/bankAccounts/BankAccountAvatar";
+import { BANK_OPTIONS } from "@/constants/banks";
 import type {
   addBankAccountSchemaType,
   editBankAccountSchemaType,
 } from "@/schemas/bankAccounts";
+import type { Bank } from "@coin-guard/db";
 import {
   Field,
   FieldContent,
@@ -56,11 +59,43 @@ export const BankAccountFormFields = ({
       <FieldGroup className="grid grid-cols-2 gap-4">
         <Controller
           control={control}
-          name="alias"
+          name="bank"
           render={({ field, fieldState }) => (
             <Field>
-              <FieldLabel htmlFor={`${formId}-alias`}>Alias</FieldLabel>
-              <Input {...field} id={`${formId}-alias`} placeholder="Alias" />
+              <FieldLabel htmlFor={`${formId}-bank`}>Bank</FieldLabel>
+              <Select
+                items={BANK_OPTIONS}
+                onValueChange={field.onChange}
+                value={field.value ?? null}
+              >
+                <SelectTrigger className="w-full" id={`${formId}-bank`}>
+                  <SelectValue placeholder="Bank">
+                    {(bank: Bank | null) =>
+                      bank ? (
+                        <span className="flex items-center gap-2">
+                          <BankAccountAvatar bank={bank} size="sm" />
+                          {bank}
+                        </span>
+                      ) : (
+                        <span className="text-muted-foreground">Bank</span>
+                      )
+                    }
+                  </SelectValue>
+                </SelectTrigger>
+                <SelectContent alignItemWithTrigger={false}>
+                  <SelectGroup>
+                    <SelectLabel>Bank</SelectLabel>
+                    {BANK_OPTIONS.map(({ value, label }) => (
+                      <SelectItem key={value} value={value}>
+                        <span className="flex items-center gap-2">
+                          <BankAccountAvatar bank={value} size="sm" />
+                          {label}
+                        </span>
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
           )}

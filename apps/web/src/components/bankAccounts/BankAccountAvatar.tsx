@@ -1,21 +1,27 @@
-import { Avatar, AvatarBadge, AvatarFallback } from "@coin-guard/ui";
+import { BANK_LOGOS } from "@/constants/banks";
+import type { Bank } from "@coin-guard/db";
+import {
+  Avatar,
+  AvatarBadge,
+  AvatarFallback,
+  AvatarImage,
+} from "@coin-guard/ui";
 
 type BankAccountAvatarProps = {
-  alias: string;
+  bank: Bank;
   isDefault?: boolean;
   size?: "default" | "sm" | "lg";
 };
 
 export const BankAccountAvatar = ({
-  alias,
+  bank,
   isDefault,
   size = "default",
 }: BankAccountAvatarProps) => {
   return (
     <Avatar size={size}>
-      <AvatarFallback className="font-bold text-xs">
-        {alias.trim()}
-      </AvatarFallback>
+      <AvatarImage alt={bank} src={BANK_LOGOS[bank]} />
+      <AvatarFallback className="font-bold text-xs">{bank}</AvatarFallback>
       {isDefault && <AvatarBadge />}
     </Avatar>
   );

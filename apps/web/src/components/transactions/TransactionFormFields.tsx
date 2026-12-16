@@ -1,6 +1,7 @@
 "use client";
 
 import { FormType } from "@/constants/forms";
+import { useBankAccountOptions } from "@/hooks/bankAccounts/useBankAccountOptions";
 import { useGetBankAccounts } from "@/hooks/bankAccounts/useGetBankAccounts";
 import { useGetCategories } from "@/hooks/categories/useGetCategories";
 import type {
@@ -8,7 +9,6 @@ import type {
   editTransactionSchemaType,
 } from "@/schemas/transactions";
 import {
-  Badge,
   Button,
   Calendar,
   cn,
@@ -79,26 +79,7 @@ export const TransactionFormFields = ({
     }));
   }, [categories]);
 
-  const bankAccountOptions = useMemo(() => {
-    if (!bankAccounts) return [];
-
-    return bankAccounts.map((bankAccount) => {
-      const label = bankAccount.alias;
-
-      return {
-        value: bankAccount.id,
-        label: `${label} (${bankAccount.type})`,
-        content: (
-          <span className="flex items-center gap-2">
-            {label}
-            <Badge className="capitalize" variant="outline">
-              {bankAccount.type.toLocaleLowerCase()}
-            </Badge>
-          </span>
-        ),
-      };
-    });
-  }, [bankAccounts]);
+  const bankAccountOptions = useBankAccountOptions(bankAccounts);
 
   return (
     <FieldGroup>

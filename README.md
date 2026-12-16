@@ -281,7 +281,7 @@ The migrator runs first. Check what it applied with `docker compose logs migrato
 
 ### Import Transactions
 
-- Pick the bank account first: its alias (`CGD` or `CA`) selects the file format to parse
+- Pick the bank account first: its bank (`CGD` or `CA`) selects the file format to parse
 - During import, enrich each transaction with a category and description before it's saved
 
 ### Dashboard & Analytics
