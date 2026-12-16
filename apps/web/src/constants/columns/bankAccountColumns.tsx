@@ -12,11 +12,11 @@ export const bankAccountColumns: ColumnDef<BankAccount>[] = [
     header: "Name",
     size: 510,
     cell: ({ row }) => {
-      const { name, alias, iban, isDefault } = row.original;
+      const { name, bank, iban, isDefault } = row.original;
 
       return (
         <div className="flex items-center gap-4">
-          <BankAccountAvatar alias={alias} isDefault={isDefault} />
+          <BankAccountAvatar bank={bank} isDefault={isDefault} />
           <div className="flex flex-col">
             <div className="font-medium">{name}</div>
             <div className="text-xs text-muted-foreground">{iban}</div>

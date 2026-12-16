@@ -93,11 +93,11 @@ export const ConfirmImportDialog = ({
           {account && (
             <div className="flex items-center gap-3 rounded-lg border p-3">
               <BankAccountAvatar
-                alias={account.alias}
+                bank={account.bank}
                 isDefault={account.isDefault}
               />
               <div className="min-w-0 flex-1">
-                <p className="truncate font-medium">{account.alias}</p>
+                <p className="truncate font-medium">{account.name}</p>
                 <p className="text-xs text-muted-foreground">
                   Importing into this account
                 </p>

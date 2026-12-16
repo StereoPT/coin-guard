@@ -83,7 +83,7 @@ export const TransactionFormFields = ({
     if (!bankAccounts) return [];
 
     return bankAccounts.map((bankAccount) => {
-      const label = bankAccount.alias;
+      const label = bankAccount.bank;
 
       return {
         value: bankAccount.id,
