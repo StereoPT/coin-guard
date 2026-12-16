@@ -60,11 +60,16 @@ enum BankAccountType {
   SAVINGS
 }
 
+enum Bank {
+  CGD
+  CA
+}
+
 model BankAccount {
   id            String            @id @default(cuid())
 
   name          String
-  alias         String
+  bank          Bank
   type          BankAccountType
   iban          String            @unique
   isDefault     Boolean           @default(false)
