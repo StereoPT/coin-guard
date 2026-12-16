@@ -1,17 +1,18 @@
 /** biome-ignore-all lint/suspicious/noConsole: Required for Logging */
 
+import { Bank } from "../generated/prisma/client";
 import { BankAccountFactory } from "../factories/bankAccounts";
 import { prisma } from "../prisma";
 
 const BANK_ACCOUNT_OVERRIDES = [
   {
     name: "Caixa Geral de Depósitos",
-    alias: "CGD",
+    bank: Bank.CGD,
     isDefault: true,
   },
   {
     name: "Crédito Agrícola",
-    alias: "CA",
+    bank: Bank.CA,
     isDefault: false,
   },
 ];

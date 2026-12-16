@@ -1,8 +1,8 @@
-import type { TransactionType } from "@coin-guard/db";
+import type { Bank, TransactionType } from "@coin-guard/db";
 
 export type SeedBankAccount = {
   name?: string;
-  alias?: string;
+  bank?: Bank;
   type?: "CHECKING" | "SAVINGS";
   isDefault?: boolean;
 };
