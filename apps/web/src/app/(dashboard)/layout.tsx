@@ -1,3 +1,4 @@
+import { CommandBar } from "@/components/CommandBar";
 import { NotificationsMenu } from "@/components/notifications/NotificationsMenu";
 import { Sidebar } from "@/components/Sidebar";
 import { Separator, SidebarTrigger } from "@coin-guard/ui";
@@ -18,7 +19,10 @@ const DashboardLayout = ({ children, breadcrumb }: DashboardLayoutProps) => {
             <SidebarTrigger />
             {breadcrumb}
           </div>
-          <NotificationsMenu />
+          <div className="flex items-center gap-2">
+            <CommandBar />
+            <NotificationsMenu />
+          </div>
         </header>
         <Separator />
         <div className="overflow-auto">
