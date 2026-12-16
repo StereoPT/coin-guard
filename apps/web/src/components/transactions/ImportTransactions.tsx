@@ -4,6 +4,7 @@ import { EditableDataTable } from "@/components/editableDataTable/EditableDataTa
 import { ConfirmImportDialog } from "@/components/transactions/dialogs/ConfirmImportDialog";
 import { editableTransactionColumns } from "@/constants/columns/editableTransactionColumns";
 import { ROUTES } from "@/constants/routes";
+import { useBankAccountOptions } from "@/hooks/bankAccounts/useBankAccountOptions";
 import { useGetBankAccounts } from "@/hooks/bankAccounts/useGetBankAccounts";
 import { useWarnBeforeUnload } from "@/hooks/useWarnBeforeUnload";
 import { useParseTransaction } from "@/hooks/transactions/useParseTransaction";
@@ -13,7 +14,6 @@ import {
 } from "@coin-guard/parser/bank-accept";
 import { processedTransactionsAtom } from "@/store/transactionsStore";
 import {
-  Badge,
   Button,
   Dropzone,
   DropzoneContent,
@@ -23,7 +23,7 @@ import {
 } from "@coin-guard/ui";
 import { useAtom } from "jotai";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 export const ImportTransactions = () => {
   const [files, setFiles] = useState<File[] | undefined>();
@@ -50,26 +50,7 @@ export const ImportTransactions = () => {
 
   const { mutateAsync: mutateParse, isPending } = useParseTransaction();
 
-  const bankAccountOptions = useMemo(() => {
-    if (!bankAccounts) return [];
-
-    return bankAccounts.map((bankAccount) => {
-      const label = bankAccount.bank;
-
-      return {
-        value: bankAccount.id,
-        label: `${label} (${bankAccount.type})`,
-        content: (
-          <span className="flex items-center gap-2">
-            {label}
-            <Badge className="capitalize" variant="outline">
-              {bankAccount.type.toLocaleLowerCase()}
-            </Badge>
-          </span>
-        ),
-      };
-    });
-  }, [bankAccounts]);
+  const bankAccountOptions = useBankAccountOptions(bankAccounts);
 
   const selectedAccount = bankAccounts?.find(
     (bankAccount) => bankAccount.id === accountId,
