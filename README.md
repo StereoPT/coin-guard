@@ -50,6 +50,7 @@
         <li><a href="#running-e2e-tests">Running E2E Tests</a></li>
       </ul>
     </li>
+    <li><a href="#deployment">Deployment</a></li>
     <li><a href="#usage">Usage</a></li>
     <li><a href="#roadmap">Roadmap</a></li>
     <li><a href="#contributing">Contributing</a></li>
@@ -101,15 +102,16 @@ CoinGuard is a pnpm workspace managed by Turborepo:
 ```
 coin-guard/
 ├── apps/
-│   ├── web/           # Next.js app (routes, pages, UI logic)
-│   └── e2e/           # Playwright end-to-end tests (local only)
+│   ├── web/            # Next.js app (routes, pages, UI logic)
+│   └── e2e/            # Playwright end-to-end tests (local only)
 ├── packages/
-│   ├── db/            # Prisma schema, migrations, and DB client
-│   ├── ui/            # Shared component library (Base UI + shadcn)
-│   ├── biome-config/  # Shared Biome (lint/format) config
-│   └── ts-config/     # Shared TypeScript config
-├── docker-compose.yml # Local PostgreSQL for development
-└── Dockerfile         # Production image for the web app
+│   ├── db/             # Prisma schema, migrations, and DB client
+│   ├── ui/             # Shared component library (Base UI + shadcn)
+│   ├── biome-config/   # Shared Biome (lint/format) config
+│   └── ts-config/      # Shared TypeScript config
+├── docker-compose.yml  # Local PostgreSQL for development
+├── Dockerfile          # Production image for the web app
+└── Dockerfile.migrator # Migrator image: applies database migrations, then exits
 ```
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -195,6 +197,75 @@ Other useful commands:
 
 - `pnpm e2e:ui` opens Playwright's interactive UI
 - `pnpm --filter @coin-guard/e2e e2e:report` opens the HTML report from the last run
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- DEPLOYMENT -->
+
+## Deployment
+
+Each release publishes two images to GHCR, both tagged with the release version and `latest`:
+
+| Image                                   | Purpose                                                                  |
+| --------------------------------------- | ------------------------------------------------------------------------ |
+| `ghcr.io/stereopt/coin-guard`          | The web app                                                              |
+| `ghcr.io/stereopt/coin-guard-migrator` | One-shot migrator: runs `prisma migrate deploy` against `DATABASE_URL` and exits |
+
+The migrator works like an init container: it applies any pending migrations and exits, and the web app only starts once it has finished successfully. It never seeds data, and it is safe to re-run (it does nothing when there are no pending migrations). If a migration fails, the web app does not start.
+
+### Docker Compose
+
+Run the migrator as its own service and make the web app wait for it. Both read the same `.env`, which must contain the Postgres credentials and a `DATABASE_URL` that is reachable from inside the compose network (for example `postgresql://user:password@postgres:5432/db`).
+
+```yaml
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  migrator:
+    image: ghcr.io/stereopt/coin-guard-migrator:latest
+    restart: "no"
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    image: ghcr.io/stereopt/coin-guard:latest
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrator:
+        condition: service_completed_successfully
+
+volumes:
+  postgres-data:
+```
+
+### Updating
+
+```sh
+docker compose pull
+docker compose up -d
+```
+
+The migrator runs first. Check what it applied with `docker compose logs migrator`.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
