@@ -58,6 +58,29 @@ test.describe("Transactions", () => {
       await expect(dialog.getByRole("alert").first()).toBeVisible();
       expect(await countTransactions()).toBe(0);
     });
+
+    test("does not create a transaction without a description", async ({
+      page,
+    }) => {
+      await page.goto("/transactions");
+      const dialog = await openAddTransactionDialog(page);
+
+      await dialog.getByRole("button", { name: "Date", exact: true }).click();
+      await page
+        .locator("button[data-day]:enabled")
+        .getByText("1", { exact: true })
+        .click();
+      await page.keyboard.press("Escape");
+      await dialog.getByLabel("Type").click();
+      await page.getByRole("option", { name: "Debit" }).click();
+      await dialog.getByLabel("Amount").fill("5");
+      await dialog.getByRole("button", { name: "Add Transaction" }).click();
+
+      // The description is required, so the dialog stays open with the form invalid.
+      await expect(dialog).toBeVisible();
+      await expect(dialog.getByRole("alert").first()).toBeVisible();
+      expect(await countTransactions()).toBe(0);
+    });
   });
 
   test.describe("Edit", () => {
@@ -115,6 +138,25 @@ test.describe("Transactions", () => {
       expect(saved?.type).toBe("CREDIT");
       expect(saved?.category?.name).toBe("Salary");
     });
+
+    test("keeps the transaction unchanged when the edit is cancelled", async ({
+      page,
+      seed,
+    }) => {
+      await createTransaction({
+        accountId: seed.accountId,
+        description: "Untouched",
+      });
+
+      await page.goto("/transactions");
+      const dialog = await openEditTransactionDialog(page, "Untouched");
+      await dialog.getByLabel("Description").fill("Changed");
+      await dialog.getByRole("button", { name: "Cancel" }).click();
+
+      await expect(dialog).toBeHidden();
+      await expect(page.getByRole("row", { name: /Untouched/ })).toBeVisible();
+      expect(await countTransactions("Changed")).toBe(0);
+    });
   });
 
   test.describe("Delete", () => {
@@ -140,6 +182,28 @@ test.describe("Transactions", () => {
       await expect(page.getByRole("row", { name: /Keep me/ })).toBeVisible();
       expect(await countTransactions("Delete me")).toBe(0);
       expect(await countTransactions("Keep me")).toBe(1);
+    });
+
+    test("keeps the transaction when the delete is cancelled", async ({
+      page,
+      seed,
+    }) => {
+      await createTransaction({
+        accountId: seed.accountId,
+        description: "Keep me too",
+      });
+
+      await page.goto("/transactions");
+      await page.getByRole("button", { name: "Delete Keep me too" }).click();
+
+      const alert = page.getByRole("alertdialog");
+      await alert.getByRole("button", { name: "Cancel" }).click();
+
+      await expect(alert).toBeHidden();
+      await expect(
+        page.getByRole("row", { name: /Keep me too/ }),
+      ).toBeVisible();
+      expect(await countTransactions("Keep me too")).toBe(1);
     });
   });
 
@@ -204,6 +268,39 @@ test.describe("Transactions", () => {
       await expect(amountOf(/To savings/)).toContainText("200,00");
       await expect(amountOf(/To savings/)).toHaveClass(/text-slate-600/);
       await expect(amountOf(/Lunch/)).toHaveClass(/text-red-600/);
+    });
+
+    test("filters transactions with the search box", async ({ page, seed }) => {
+      await createTransaction({
+        accountId: seed.accountId,
+        description: "Supermarket run",
+      });
+      await createTransaction({
+        accountId: seed.accountId,
+        description: "Monthly rent",
+      });
+
+      await page.goto("/transactions");
+      await expect(
+        page.getByRole("row", { name: /Monthly rent/ }),
+      ).toBeVisible();
+
+      await page.getByPlaceholder("Search transactions...").fill("Super");
+
+      await expect(
+        page.getByRole("row", { name: /Supermarket run/ }),
+      ).toBeVisible();
+      await expect(page.getByRole("row", { name: /Monthly rent/ })).toHaveCount(
+        0,
+      );
+    });
+
+    test("shows the empty state when there are no transactions", async ({
+      page,
+    }) => {
+      await page.goto("/transactions");
+
+      await expect(page.getByText("No transactions added yet")).toBeVisible();
     });
   });
 
