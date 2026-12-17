@@ -13,7 +13,6 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types:
-          - "version-update:semver-major"
           - "version-update:semver-patch"
     groups:
       production-minor:
@@ -24,18 +23,6 @@ updates:
         dependency-type: "development"
         update-types:
           - "minor"
-
-  - package-ecosystem: "npm"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 10
-    ignore:
-      - dependency-name: "*"
-        update-types:
-          - "version-update:semver-patch"
-          - "version-update:semver-minor"
-    groups:
       production-major:
         dependency-type: "production"
         update-types:
