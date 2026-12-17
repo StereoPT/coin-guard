@@ -10,6 +10,7 @@ import {
   type editCategorySchemaType,
 } from "@/schemas/categories";
 import type { WithTrigger } from "@/types/dialogs";
+import type { Category } from "@coin-guard/db";
 import {
   Button,
   Dialog,
@@ -30,6 +31,8 @@ import { FormProvider, useForm } from "react-hook-form";
 
 type EditCategoryDialogProps = {
   categoryId: string;
+  /** Already-loaded row; when given, the dialog skips fetching by id. */
+  category?: Category;
 } & WithTrigger;
 
 export const EditCategoryDialog = ({
@@ -40,12 +43,16 @@ export const EditCategoryDialog = ({
   triggerLabel = "Edit Category",
   triggerIcon = <Edit />,
   categoryId,
+  category: preloadedCategory,
 }: EditCategoryDialogProps) => {
   const formId = "edit-category";
   const [dialogOpen, setDialogOpen] = useState(open ?? false);
 
-  const { data: category, isPending: isLoadingCategory } =
-    useGetCategory(categoryId);
+  const { data: fetchedCategory, isPending: isFetchingCategory } =
+    useGetCategory(categoryId, { enabled: !preloadedCategory });
+
+  const category = preloadedCategory ?? fetchedCategory;
+  const isLoadingCategory = !category && isFetchingCategory;
 
   const form = useForm<editCategorySchemaType>({
     resolver: zodResolver(editCategorySchema),

@@ -11,6 +11,7 @@ import {
   type editTransactionSchemaType,
 } from "@/schemas/transactions";
 import type { WithTrigger } from "@/types/dialogs";
+import type { TransactionWithRelations } from "@/types/transactions";
 import {
   Button,
   Dialog,
@@ -30,6 +31,8 @@ import { FormProvider, useForm } from "react-hook-form";
 
 type EditTransactionDialogProps = {
   transactionId: string;
+  /** Already-loaded row; when given, the dialog skips fetching by id. */
+  transaction?: TransactionWithRelations;
 } & WithTrigger;
 
 export const EditTransactionDialog = ({
@@ -37,12 +40,16 @@ export const EditTransactionDialog = ({
   onOpenChange,
   trigger,
   transactionId,
+  transaction: preloadedTransaction,
 }: EditTransactionDialogProps) => {
   const formId = "edit-transaction";
   const [dialogOpen, setDialogOpen] = useState(open ?? false);
 
-  const { data: transaction, isPending: isLoadingTransaction } =
-    useGetTransaction(transactionId);
+  const { data: fetchedTransaction, isPending: isFetchingTransaction } =
+    useGetTransaction(transactionId, { enabled: !preloadedTransaction });
+
+  const transaction = preloadedTransaction ?? fetchedTransaction;
+  const isLoadingTransaction = !transaction && isFetchingTransaction;
 
   const form = useForm<editTransactionSchemaType>({
     resolver: zodResolver(editTransactionSchema),

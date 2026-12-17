@@ -37,6 +37,7 @@ export const CategoryActions = ({ category }: CategoryActionsProps) => {
 
       {showEditDialog && (
         <EditCategoryDialog
+          category={category}
           categoryId={category.id}
           onOpenChange={setShowEditDialog}
           open={showEditDialog}

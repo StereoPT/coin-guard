@@ -39,6 +39,7 @@ export const TransactionActions = ({
         <EditTransactionDialog
           onOpenChange={setShowEditDialog}
           open={showEditDialog}
+          transaction={transaction}
           transactionId={transaction.id}
         />
       )}
