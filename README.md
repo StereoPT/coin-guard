@@ -23,11 +23,9 @@
     <a href="https://github.com/StereoPT/coin-guard"><strong>Explore the docs »</strong></a>
     <br />
     <br />
-    <a href="https://github.com/StereoPT/coin-guard">View Demo</a>
+    <a href="https://github.com/StereoPT/coin-guard/issues/new?template=bug_report.md">Report Bug</a>
     ·
-    <a href="https://github.com/StereoPT/coin-guard/issues/new?labels=bug">Report Bug</a>
-    ·
-    <a href="https://github.com/StereoPT/coin-guard/issues/new?labels=enhancement">Request Feature</a>
+    <a href="https://github.com/StereoPT/coin-guard/issues/new?template=feature_request.md">Request Feature</a>
   </p>
 </div>
 
@@ -57,7 +55,6 @@
     <li><a href="#license">License</a></li>
     <li><a href="#contact">Contact</a></li>
     <li><a href="#acknowledgments">Acknowledgments</a></li>
-
   </ol>
 </details>
 
@@ -73,9 +70,11 @@ Key features include:
 
 - **Transaction Tracking**: Record income, expenses and transfers, or import them from a bank export
 - **Categories**: Organize transactions into categories
-- **Bank Accounts**: Track balances across multiple accounts
+- **Bank Accounts**: Manage multiple bank accounts
 - **Monthly & Yearly Analytics**: Break down spending and income over time
 - **Import Enrichment**: Attach categories and descriptions to imported transactions before they're saved
+- **Command Bar**: Jump to any page or action with `Cmd+K`
+- **Notifications**: Get reminders in the header, such as a missing monthly import
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -106,7 +105,8 @@ coin-guard/
 │   └── e2e/            # Playwright end-to-end tests (local only)
 ├── packages/
 │   ├── db/             # Prisma schema, migrations, and DB client
-│   ├── ui/             # Shared component library (Base UI + shadcn)
+│   ├── parser/         # Bank export parsers (CGD CSV, CA XLSX)
+│   ├── ui/             # Shared component library
 │   ├── biome-config/   # Shared Biome (lint/format) config
 │   └── ts-config/      # Shared TypeScript config
 ├── docker-compose.yml  # Local PostgreSQL for development
@@ -126,7 +126,7 @@ To get a local copy of CoinGuard up and running, follow these simple steps.
 
 Make sure you have the following installed on your system:
 
-- Node.js (version 20.9 or higher)
+- Node.js (version 22 or higher)
 - [pnpm](https://pnpm.io/) (via [corepack](https://pnpm.io/installation#using-corepack), which ships with Node)
   ```sh
   corepack enable
@@ -206,9 +206,9 @@ Other useful commands:
 
 Each release publishes two images to GHCR, both tagged with the release version and `latest`:
 
-| Image                                   | Purpose                                                                  |
-| --------------------------------------- | ------------------------------------------------------------------------ |
-| `ghcr.io/stereopt/coin-guard`          | The web app                                                              |
+| Image                                  | Purpose                                                                          |
+| -------------------------------------- | -------------------------------------------------------------------------------- |
+| `ghcr.io/stereopt/coin-guard`          | The web app                                                                      |
 | `ghcr.io/stereopt/coin-guard-migrator` | One-shot migrator: runs `prisma migrate deploy` against `DATABASE_URL` and exits |
 
 The migrator works like an init container: it applies any pending migrations and exits, and the web app only starts once it has finished successfully. It never seeds data, and it is safe to re-run (it does nothing when there are no pending migrations). If a migration fails, the web app does not start.
@@ -277,7 +277,7 @@ The migrator runs first. Check what it applied with `docker compose logs migrato
 
 - Add transactions manually, or import them from a bank export (CGD as CSV, CA as XLSX)
 - Organize transactions into categories you create and manage
-- Track balances across multiple bank accounts
+- Manage multiple bank accounts
 
 ### Import Transactions
 
@@ -297,17 +297,14 @@ The migrator runs first. Check what it applied with `docker compose logs migrato
 
 **Shipped**
 
-- [x] Unified Analytics page (merge Monthly & Yearly views, with flexible date filtering)
-- [x] Flexible date filtering on Category Details
+- [x] Unified Analytics page (Monthly & Yearly views merged, with flexible date filtering)
 - [x] Default bank account
 - [x] Multi-bank import (CGD CSV, CA XLSX)
-- [x] Grouped Lookup Descriptions
-- [x] Delete action for Lookup Logs
-- [x] Loading States
+- [x] Bank enum, replacing the bank account alias
+- [x] Command bar (`Cmd+K`)
+- [x] Migrator image for automatic database migrations on deploy
+- [x] Playwright end-to-end tests
 
-**Up Next**
-
- 
 See the [open issues](https://github.com/StereoPT/coin-guard/issues) for a full list of proposed features (and known issues).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -318,14 +315,7 @@ See the [open issues](https://github.com/StereoPT/coin-guard/issues) for a full 
 
 Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
 
-If you have a suggestion that would make CoinGuard better, please fork the repo and create a pull request. You can also simply open an issue with the tag "enhancement".
-Don't forget to give the project a star! Thanks again!
-
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the Branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow, the checks to run before opening a pull request, and the project conventions. If you have a suggestion that would make CoinGuard better, you can also simply open an issue with the "enhancement" label.
 
 ### Top contributors:
 

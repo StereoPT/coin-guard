@@ -1,25 +1,14 @@
-## Details
+## Summary
 
-<!-- A clear and concise description of what this PR does. -->
+<!-- What does this PR do, and why? Link the issue: Closes #123 -->
 
-## Type of Change
+## Checks
 
-- [ ] Bug fix
-- [ ] New feature
-- [ ] Refactor / code improvement
-- [ ] DB migration
-- [ ] Dependency update
-- [ ] Other (describe below)
+- [ ] `pnpm typecheck` and `pnpm lint` pass
+- [ ] `pnpm e2e` run locally, if the change touches transactions, categories or bank accounts
+- [ ] Migration included and applied locally, if the schema changed
+- [ ] README or docs updated, if behavior or setup changed
 
-## Changes Made
+## Screenshots
 
-<!-- List the key changes in this PR. -->
-
-- 
-
-## Checklist
-
-- [ ] Code follows the project's style guidelines
-- [ ] No console logs or debug code left behind
-- [ ] DB migrations are included (if applicable)
-- [ ] Tested locally and works as expected
+<!-- UI changes only. Delete this section otherwise. -->
