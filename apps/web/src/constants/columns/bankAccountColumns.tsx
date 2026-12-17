@@ -25,6 +25,7 @@ export const bankAccountColumns: ColumnDef<BankAccount>[] = [
       );
     },
   },
+  { accessorKey: "iban" },
   {
     accessorKey: "type",
     header: "Type",

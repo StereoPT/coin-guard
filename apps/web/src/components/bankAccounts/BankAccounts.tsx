@@ -33,6 +33,7 @@ export const BankAccounts = () => {
           placeholder: "Search bank accounts...",
         },
         filters: [{ column: "type", type: "select" }],
+        columnVisibility: { iban: false },
       }}
       data={bankAccounts}
     />
