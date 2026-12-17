@@ -1,0 +1,1 @@
+# @coin-guard/ts-config
