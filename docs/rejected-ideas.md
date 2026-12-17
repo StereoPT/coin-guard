@@ -19,7 +19,7 @@ Coin Guard is a monthly-close tool, not a live app. At the start of each month t
 
 ## Off limits for the automation
 
-- **The database schema and migrations** (`packages/db/prisma/`). Nothing in an automated run can verify a migration. Do not edit the schema or add a migration. Schema changes, such as the planned `Float` to `Decimal` work, are done by hand.
+- **The database schema and migrations** (`packages/db/prisma/`). Nothing in an automated run can verify a migration. Do not edit the schema or add a migration. Schema changes are done by hand.
 - **Real financial data.** This repository is public. Never read, copy, quote or commit bank exports (CSV or XLSX), statements, account numbers, names or any real transaction, not even as test data, fixtures, screenshots or examples. Use obviously fake data instead.
 
 ## Already built (do not re-propose)
@@ -27,18 +27,14 @@ Coin Guard is a monthly-close tool, not a live app. At the start of each month t
 - Lookups for categories and descriptions, with Lookup Logs
 - Database backup export
 - Budgets per category
-- Multi-bank import: CGD (CSV) and CA (XLSX), selected by the bank account's alias. Do not build importers for further banks speculatively
+- Multi-bank import: CGD (CSV) and CA (XLSX), selected by the bank account's `Bank` enum. Do not build importers for further banks speculatively
 - Notifications
-- Audit log
-- Month-over-month comparison on the Dashboard
-- Playwright end-to-end tests for the Transactions flows
+- Command bar (Cmd+K) for navigation and quick actions
+- Playwright end-to-end tests for the Transactions, Categories and Bank Accounts flows
 
-## Already planned for v1.5.0 (do not duplicate)
+## Already planned (do not duplicate)
 
-- Data layer hardening: `Float` to `Decimal` for money fields, new indexes, import validation with zod, Lookup Logs trimmed to errors only and written when an import is confirmed
-- Dashboard polish pass (no new widgets)
-- Post-Import Summary step between review and commit, including a parsing issues list
-- Mascot images on empty states and on the 404 and error screens
+- Open GitHub issues are already tracked and planned: #203 (database export fails in the production container), #204 (normalize edit dialogs) and #206 (bank accounts search does not match on IBAN). Do not open duplicate PRs or issues for them.
 
 ## Adding to this list
 
