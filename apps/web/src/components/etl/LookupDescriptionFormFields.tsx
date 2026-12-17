@@ -17,8 +17,7 @@ import {
 import { Controller, useFormContext } from "react-hook-form";
 
 type LookupDescriptionSchema =
-  | addLookupDescriptionSchemaType
-  | editLookupDescriptionSchemaType;
+  addLookupDescriptionSchemaType | editLookupDescriptionSchemaType;
 
 type LookupDescriptionFormFieldsProps = {
   formId: string;

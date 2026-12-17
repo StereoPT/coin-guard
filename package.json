@@ -21,7 +21,7 @@
     "shadcn:add": "turbo run shadcn:add --filter=@coin-guard/ui --"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.15",
+    "@biomejs/biome": "2.6.11",
     "turbo": "^2.11.17",
     "typescript": "catalog:"
   },
