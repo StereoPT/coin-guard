@@ -25,8 +25,6 @@ export const bankAccountColumns: ColumnDef<BankAccount>[] = [
       );
     },
   },
-  // Hidden column so the table's search can match on the IBAN, which is
-  // rendered inside the "name" cell. Visibility is set in BankAccounts.
   { accessorKey: "iban" },
   {
     accessorKey: "type",

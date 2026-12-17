@@ -385,7 +385,6 @@ test.describe("Bank Accounts", () => {
         page.getByRole("row", { name: /Main Account/ }),
       ).toBeVisible();
 
-      // The IBAN is not part of the account name, so only an IBAN match can find it.
       await page.getByPlaceholder("Search bank accounts...").fill("7890154");
 
       await expect(page.getByRole("row", { name: /Rainy Day/ })).toBeVisible();
