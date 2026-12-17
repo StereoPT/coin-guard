@@ -258,6 +258,8 @@ volumes:
   postgres-data:
 ```
 
+The web image ships the PostgreSQL 17 client (`pg_dump`) for the in-app database export (Settings, or the command bar). `pg_dump` cannot dump a server newer than itself, so keep the Postgres server on version 17 or older.
+
 ### Updating
 
 ```sh

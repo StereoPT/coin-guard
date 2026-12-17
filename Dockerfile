@@ -52,6 +52,11 @@ FROM node:${NODE_VERSION} AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 
+# pg_dump for the in-app database export (packages/db/src/exportDatabase.ts).
+# Keep the major version in sync with the Postgres server (postgres:17-alpine in
+# docker-compose.yml and the README): pg_dump refuses to dump a newer server.
+RUN apk add --no-cache postgresql17-client
+
 COPY --from=builder --chown=node:node /app/apps/web/public ./apps/web/public
 COPY --from=builder --chown=node:node /app/apps/web/.next/standalone ./
 COPY --from=builder --chown=node:node /app/apps/web/.next/static ./apps/web/.next/static
