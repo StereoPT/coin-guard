@@ -21,8 +21,7 @@ import { useMemo } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 
 type LookupCategorySchema =
-  | addLookupCategorySchemaType
-  | editLookupCategorySchemaType;
+  addLookupCategorySchemaType | editLookupCategorySchemaType;
 
 type LookupCategoryFormFieldsProps = {
   formId: string;
