@@ -29,7 +29,6 @@
     "class-variance-authority": "^0.7.1",
     "cmdk": "^1.1.1",
     "cn": "^0.5.2",
-    "date-fns": "^4.4.0",
     "embla-carousel-react": "^8.6.0",
     "input-otp": "^1.5.0",
     "lucide-react": "^1.94.0",
@@ -37,7 +36,7 @@
     "react-day-picker": "^10.0.3",
     "react-dropzone": "^20.2.3",
     "react-resizable-panels": "^4.27.5",
-    "recharts": "3.11.3",
+    "recharts": "^3.11.3",
     "sonner": "^2.0.8",
     "tw-animate-css": "^1.5.0"
   },
@@ -46,10 +45,9 @@
     "react-dom": "^19.2.8"
   },
   "devDependencies": {
-    "@coin-guard/biome-config": "workspace:^",
+    "@coin-guard/biome-config": "workspace:*",
     "@coin-guard/ts-config": "workspace:*",
-    "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
+    "@types/react": "catalog:",
     "shadcn": "^4.24.1",
     "typescript": "catalog:"
   }

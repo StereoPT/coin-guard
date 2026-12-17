@@ -8,41 +8,21 @@ updates:
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
-      interval: "daily"
-    open-pull-requests-limit: 10
-    ignore:
-      - dependency-name: "*"
-        update-types:
-          - "version-update:semver-major"
-    groups:
-      production-patch:
-        dependency-type: "production"
-        update-types:
-          - "patch"
-      production-minor:
-        dependency-type: "production"
-        update-types:
-          - "minor"
-      development-patch:
-        dependency-type: "development"
-        update-types:
-          - "patch"
-      development-minor:
-        dependency-type: "development"
-        update-types:
-          - "minor"
-
-  - package-ecosystem: "npm"
-    directory: "/"
-    schedule:
       interval: "weekly"
     open-pull-requests-limit: 10
     ignore:
       - dependency-name: "*"
         update-types:
           - "version-update:semver-patch"
-          - "version-update:semver-minor"
     groups:
+      production-minor:
+        dependency-type: "production"
+        update-types:
+          - "minor"
+      development-minor:
+        dependency-type: "development"
+        update-types:
+          - "minor"
       production-major:
         dependency-type: "production"
         update-types:
@@ -56,3 +36,7 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-patch"
