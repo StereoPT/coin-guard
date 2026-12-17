@@ -29,7 +29,6 @@
     "class-variance-authority": "^0.7.1",
     "cmdk": "^1.1.1",
     "cn": "^0.5.2",
-    "date-fns": "^4.4.0",
     "embla-carousel-react": "^8.6.0",
     "input-otp": "^1.5.0",
     "lucide-react": "^1.94.0",
@@ -49,7 +48,6 @@
     "@coin-guard/biome-config": "workspace:^",
     "@coin-guard/ts-config": "workspace:*",
     "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
     "shadcn": "^4.24.1",
     "typescript": "catalog:"
   }
