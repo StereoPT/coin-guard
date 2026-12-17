@@ -370,6 +370,30 @@ test.describe("Bank Accounts", () => {
       );
     });
 
+    test("finds bank accounts by IBAN with the search box", async ({
+      page,
+    }) => {
+      await createBankAccount({
+        name: "Rainy Day",
+        iban: "PT50000201231234567890154",
+        type: "SAVINGS",
+        isDefault: false,
+      });
+
+      await page.goto("/bank-accounts");
+      await expect(
+        page.getByRole("row", { name: /Main Account/ }),
+      ).toBeVisible();
+
+      // The IBAN is not part of the account name, so only an IBAN match can find it.
+      await page.getByPlaceholder("Search bank accounts...").fill("7890154");
+
+      await expect(page.getByRole("row", { name: /Rainy Day/ })).toBeVisible();
+      await expect(page.getByRole("row", { name: /Main Account/ })).toHaveCount(
+        0,
+      );
+    });
+
     test("shows the empty state when there are no bank accounts", async ({
       page,
     }) => {
