@@ -32,7 +32,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@coin-guard/biome-config": "workspace:^",
+    "@coin-guard/biome-config": "workspace:*",
     "@coin-guard/ts-config": "workspace:*",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "catalog:",

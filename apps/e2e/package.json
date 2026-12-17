@@ -15,7 +15,7 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@coin-guard/biome-config": "workspace:^",
+    "@coin-guard/biome-config": "workspace:*",
     "@coin-guard/db": "workspace:*",
     "@coin-guard/ts-config": "workspace:*",
     "@playwright/test": "^1.66.0",

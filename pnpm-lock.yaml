@@ -36,7 +36,7 @@ importers:
   apps/e2e:
     devDependencies:
       '@coin-guard/biome-config':
-        specifier: workspace:^
+        specifier: workspace:*
         version: link:../../packages/biome-config
       '@coin-guard/db':
         specifier: workspace:*
@@ -115,7 +115,7 @@ importers:
         version: 4.6.7
     devDependencies:
       '@coin-guard/biome-config':
-        specifier: workspace:^
+        specifier: workspace:*
         version: link:../../packages/biome-config
       '@coin-guard/ts-config':
         specifier: workspace:*
@@ -157,7 +157,7 @@ importers:
         version: 8.23.1
     devDependencies:
       '@coin-guard/biome-config':
-        specifier: workspace:^
+        specifier: workspace:*
         version: link:../biome-config
       '@coin-guard/ts-config':
         specifier: workspace:*
@@ -184,7 +184,7 @@ importers:
   packages/parser:
     dependencies:
       '@coin-guard/db':
-        specifier: workspace:^
+        specifier: workspace:*
         version: link:../db
       date-fns:
         specifier: ^4.4.0
@@ -197,7 +197,7 @@ importers:
         version: 9.3.29
     devDependencies:
       '@coin-guard/biome-config':
-        specifier: workspace:^
+        specifier: workspace:*
         version: link:../biome-config
       '@coin-guard/ts-config':
         specifier: workspace:*
@@ -269,7 +269,7 @@ importers:
         version: 1.5.0
     devDependencies:
       '@coin-guard/biome-config':
-        specifier: workspace:^
+        specifier: workspace:*
         version: link:../biome-config
       '@coin-guard/ts-config':
         specifier: workspace:*

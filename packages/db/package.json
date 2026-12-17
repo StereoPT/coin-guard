@@ -31,7 +31,7 @@
     "pg": "^8.23.1"
   },
   "devDependencies": {
-    "@coin-guard/biome-config": "workspace:^",
+    "@coin-guard/biome-config": "workspace:*",
     "@coin-guard/ts-config": "workspace:*",
     "@faker-js/faker": "^10.6.0",
     "@types/node": "catalog:",
