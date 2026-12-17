@@ -23,9 +23,9 @@
     <a href="https://github.com/StereoPT/coin-guard"><strong>Explore the docs »</strong></a>
     <br />
     <br />
-    <a href="https://github.com/StereoPT/coin-guard/issues/new?labels=bug">Report Bug</a>
+    <a href="https://github.com/StereoPT/coin-guard/issues/new?template=bug_report.md">Report Bug</a>
     ·
-    <a href="https://github.com/StereoPT/coin-guard/issues/new?labels=enhancement">Request Feature</a>
+    <a href="https://github.com/StereoPT/coin-guard/issues/new?template=feature_request.md">Request Feature</a>
   </p>
 </div>
 
