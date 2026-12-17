@@ -14,19 +14,12 @@ updates:
       - dependency-name: "*"
         update-types:
           - "version-update:semver-major"
+          - "version-update:semver-patch"
     groups:
-      production-patch:
-        dependency-type: "production"
-        update-types:
-          - "patch"
       production-minor:
         dependency-type: "production"
         update-types:
           - "minor"
-      development-patch:
-        dependency-type: "development"
-        update-types:
-          - "patch"
       development-minor:
         dependency-type: "development"
         update-types:
