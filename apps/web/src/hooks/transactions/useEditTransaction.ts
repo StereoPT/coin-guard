@@ -1,6 +1,6 @@
 import { EditTransaction } from "@/actions/transactions/EditTransaction";
-import { KEYS } from "@/constants/queryKeys";
 import { getQueryClient } from "@/lib/getQueryClient";
+import { invalidateTransactionData } from "@/lib/invalidateTransactionData";
 import type { editTransactionSchemaType } from "@/schemas/transactions";
 import { toast } from "@coin-guard/ui";
 import { useMutation } from "@tanstack/react-query";
@@ -24,7 +24,7 @@ export const useEditTransaction = (transactionId: string) => {
         id: toastId,
       });
 
-      queryClient.invalidateQueries({ queryKey: KEYS.transactions });
+      invalidateTransactionData(queryClient);
     },
     onError: ({ message }) => {
       toast.error("Failed to edit transaction", {

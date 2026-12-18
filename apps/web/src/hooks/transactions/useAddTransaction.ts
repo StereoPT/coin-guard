@@ -1,6 +1,6 @@
 import { AddTransaction } from "@/actions/transactions/AddTransaction";
-import { KEYS } from "@/constants/queryKeys";
 import { getQueryClient } from "@/lib/getQueryClient";
+import { invalidateTransactionData } from "@/lib/invalidateTransactionData";
 import type { addTransactionSchemaType } from "@/schemas/transactions";
 import { toast } from "@coin-guard/ui";
 import { useMutation } from "@tanstack/react-query";
@@ -24,7 +24,7 @@ export const useAddTransaction = () => {
         id: toastId,
       });
 
-      queryClient.invalidateQueries({ queryKey: KEYS.transactions });
+      invalidateTransactionData(queryClient);
     },
     onError: ({ message }) => {
       toast.error("Failed to add transaction", {
