@@ -1,6 +1,6 @@
 import { ImportTransaction } from "@/actions/transactions/ImportTransaction";
-import { KEYS } from "@/constants/queryKeys";
 import { getQueryClient } from "@/lib/getQueryClient";
+import { invalidateTransactionData } from "@/lib/invalidateTransactionData";
 import type { ProcessedTransaction } from "@coin-guard/parser";
 import { toast } from "@coin-guard/ui";
 import { useMutation } from "@tanstack/react-query";
@@ -35,7 +35,7 @@ export const useImportTransaction = () => {
         id: toastId,
       });
 
-      queryClient.invalidateQueries({ queryKey: KEYS.transactions });
+      invalidateTransactionData(queryClient);
     },
     onError: ({ message }) => {
       toast.error("Failed to import transactions", {

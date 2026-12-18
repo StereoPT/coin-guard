@@ -1,6 +1,6 @@
 import { DeleteTransaction } from "@/actions/transactions/DeleteTransaction";
-import { KEYS } from "@/constants/queryKeys";
 import { getQueryClient } from "@/lib/getQueryClient";
+import { invalidateTransactionData } from "@/lib/invalidateTransactionData";
 import { toast } from "@coin-guard/ui";
 import { useMutation } from "@tanstack/react-query";
 
@@ -23,7 +23,7 @@ export const useDeleteTransaction = (transactionId: string) => {
         id: toastId,
       });
 
-      queryClient.invalidateQueries({ queryKey: KEYS.transactions });
+      invalidateTransactionData(queryClient);
     },
     onError: ({ message }) => {
       toast.error("Failed to delete transaction", {
